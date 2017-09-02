@@ -1,3 +1,5 @@
 Welcome to the application-server wiki!
 
-# Manual de Administrador 
+* [Manual de administrador](Instalación y configuración)
+
+* [Diseño de la aplicación]
