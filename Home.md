@@ -3,7 +3,6 @@ Application-Server
 
   - [Introducción](#introducción)
   - [Tecnologias utilizadas](#tecnologias-utilizadas)
-  - [¿Como levantar el servidor?](#como-levantar-el-servidor)
 
 ## Introducción ##
 
