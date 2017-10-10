@@ -55,6 +55,7 @@ request body:
 
 ```
 response:
+
 ```javascript
 {
     "latitude": null,
