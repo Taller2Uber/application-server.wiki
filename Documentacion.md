@@ -16,7 +16,7 @@ request body:
 }
 ```
 response:
-````javascript
+```javascript
 {
     "latitude": null,
     "_id": {
@@ -88,14 +88,14 @@ response:
 
 Request body:
 
-````javascript
+```javascript
 {
 	"fb_token": "EAAEL77SNHcoBAH0SydsZAtQStaTjCzQ7xqlx0XjaTzmFT8190ONKp0TtJXWVoTSLmtekrqFS3w0ln5bpqfXtiLyAyAZBftrQ5BgChytIBZB7S9C6PlLNpkYhNvGN4J11sXbiH7H9iziiv9CB7aiZBh0CgHwu8VH1egZA97LUqAtxx3Bz26HZAWe6flnrdqE93TIh1cgYZAKNC08MOROYN5aiKvRnLsS1dkw0CjZCASZCSVxV8Hf6EBacP"
-}````
+}```
 
 response:
 
-````javascript
+```javascript
 {
     "latitude": null,
     "card": {
@@ -113,6 +113,6 @@ response:
         "name": "Nancy Albbejeiajaee Huiwitz"
     },
     "longitude": null
-}````
+}```
     
 
