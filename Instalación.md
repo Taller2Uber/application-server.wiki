@@ -8,7 +8,7 @@ Para levantar el servidor es necesario correr los siguientes comandos:
    
     sudo apt-get install python-pip
     
-    pip install -r requirements.txt
+    sudo pip install -r requirements.txt
     
 Con todo instalado, procedemos a levantar el servidor:
 
