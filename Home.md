@@ -3,6 +3,8 @@ Application-Server
 
   - [Introducción](#introducción)
   - [Tecnologias utilizadas](#tecnologias-utilizadas)
+  - [[Instalación]]
+  - [[Documentacion]]
 
 ## Introducción ##
 
@@ -19,6 +21,3 @@ Las tecnologías utilizadas para el primer checkpoint fueron:
 - Gunicorn 19.7.1
 - Travis (para la integración continua)
 - Codecov (para coverage de testing)
-
-## [[Instalación]]
-## [[Documentacion]]
