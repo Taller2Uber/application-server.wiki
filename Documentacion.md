@@ -16,7 +16,7 @@ request body:
 }
 ```
 response:
-```javascript
+````javascript
 {
     "latitude": null,
     "_id": {
