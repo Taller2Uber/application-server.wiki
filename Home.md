@@ -21,5 +21,5 @@ Las tecnologías utilizadas para el primer checkpoint fueron:
 - Travis (para la integración continua)
 - Codecov (para coverage de testing)
 
-## Como levantar el servidor [[Instalación]]
-## Documentacion api [[Documentacion]]
+## [[Instalación]]
+## [[Documentacion]]
