@@ -12,7 +12,7 @@ Crear una cuenta de usuario de tipo conductor
 
 ```json
 {
-    "name": "[unicode 64 chars max]"
+    "fb_token": "[string]"
 }
 ```
 
@@ -20,7 +20,7 @@ Crear una cuenta de usuario de tipo conductor
 
 Nombre | Tipo | Requerido
 ---|:---:|---
-<a name="contactName"></a>name | `string` | The identifying name of the contact person/organization.
+name | `string` | The identifying name of the contact person/organization.
 <a name="contactUrl"></a>url | `string` | The URL pointing to the contact information. MUST be in the format of a URL.
 <a name="contactEmail"></a>email | `string` | The email address of the contact person/organization. MUST be in the format of an email address.
 
