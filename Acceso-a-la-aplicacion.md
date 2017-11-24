@@ -12,7 +12,11 @@ Crear una cuenta de usuario de tipo conductor
 
 ```json
 {
-    "fb_token": "string"
+    "fb_token": "string",
+    "user_name": "string",
+    "password": "string",
+    "firebase_token": "string"
+
 }
 ```
 
@@ -41,22 +45,27 @@ firebase_token | `string` | No
 **Content example**
 
 ```json
-{
-    'ss_id': created_driver.get('id'),
-                        '_ref': created_driver.get('_ref'),
-                        'fb_id': fb_id,
-                        'firebase_token': firebase_token,
-                        'firstname': created_driver.get('firstname'),
-                        'lastname': created_driver.get('lastname'),
-                        'email': created_driver.get('email'),
-                        'country': created_driver.get('country'),
-                        'gender': created_driver.get('gender'),
-                        'latitude': request.json.get('latitude'),
-                        'longitude': request.json.get('longitude'),
-                        'birthday': created_driver.get('birthdate'),
-                        'cars': [],
-                        'available': True}
-}
+[
+    {
+        "available": true,
+        "gender": "string",
+        "_id": {
+            "$oid": "string"
+        },
+        "firstname": "string",
+        "lastname": "default",
+        "firebase_token": "string",
+        "fb_id": "string",
+        "longitude": "string",
+        "birthday": "1970-09-09T00:00:00.000Z",
+        "cars": [],
+        "latitude": "string",
+        "_ref": "string",
+        "country": "string",
+        "email": "string",
+        "ss_id": 164
+    }
+]
 ```
 
 ## Error Responses
