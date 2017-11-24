@@ -1,7 +1,7 @@
 Application-Server
 ======================
 
-  - [Acceder a la applicacion](#alta-usuarios)
+  - [[Alta usuarios]]
   - [](#tecnologias-utilizadas)
   - [[Instalación]]
   - [[Documentacion]]
