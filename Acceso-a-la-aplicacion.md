@@ -10,7 +10,7 @@ Crear una cuenta de usuario de tipo conductor
 
 **Body**
 
-```json
+```javascript
 {
     "fb_token": "string"
 }
