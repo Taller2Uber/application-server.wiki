@@ -201,13 +201,12 @@ longitude_destination | `string` | Si
     "estimated_price": 50
 }
 ```
-# Viajes
 
-## Consulta de alternativa de viajes para ir a destino
+## Confirmacion de alternativa de viaje para ir a destino
 
-Consulta de opciones de camino para llegar a destino por parte del pasajero.
+Eleccion de caminos para llegar a destino por parte del pasajero.
 
-**URL** : `/api/v1/routes`
+**URL** : `/api/v1/routes/confirm`
 
 **Method** : `POST`
 
@@ -215,35 +214,7 @@ Consulta de opciones de camino para llegar a destino por parte del pasajero.
 
 ```json
 {
-	"latitude_origin" : "-34.603611",
-	"longitude_origin" : "-58.381668",
-	"latitude_destination" : "-34.608055",
-	"longitude_destination":"-58.370277"
-}
-```
-
-**Espcificacion de campos** 
-
-Nombre | Tipo | Requerido
----|:---:|---
-latitude_origin | `string` | Si
-longitude_origin | `string` | Si
-latitude_destination | `string` | Si
-longitude_destination | `string` | Si
-
-
-## Success Response
-
-**Condition** : Si google puede encontrar alternativas de rutas.
-
-**Code** : `200`
-
-**Content example**
-
-```json
-{
-    "routes": [
-        {
+	"route" :  {
             "overview_polyline": {
                 "points": "loerElticJ?y@Bo@J]s@aZ_@sPi@ePGcCpDMbCIzCGfEIb@F~@ElANF\\Zr@l@n@"
             },
@@ -382,25 +353,103 @@ longitude_destination | `string` | Si
                     }
                 }
             ]
-        }
-    ],
-    "status": "OK",
-    "geocoded_waypoints": [
-        {
-            "place_id": "EjFBdi4gQ29ycmllbnRlcyAxMDMyLTEwODAsIEJ1ZW5vcyBBaXJlcywgQXJnZW50aW5h",
-            "geocoder_status": "OK",
-            "types": [
-                "street_address"
-            ]
         },
-        {
-            "place_id": "EixBdi4gUml2YWRhdmlhIDI1MS0yOTksIEMxMDAyIENBQkEsIEFyZ2VudGluYQ",
-            "geocoder_status": "OK",
-            "types": [
-                "street_address"
-            ]
-        }
-    ],
-    "estimated_price": 50
+	"passenger_id" : 155
 }
+```
+
+**Espcificacion de campos** 
+
+Nombre | Tipo | Requerido
+---|:---:|---
+route | `Object` | Si
+passenger_id | `integer` | Si
+
+
+## Success Response
+
+**Condition** : Si se puede confirmar la ruta.
+
+**Code** : `200`
+
+**Content example**
+
+```json
+{
+        "status": "PENDING",
+        "route": {},
+        "_id": {
+            "$oid": "5a18594bc3749f000be87772"
+        },
+        "passenger_id": 162,
+        "driver_id": null
+    }
+```
+## Rutas disponibles
+
+Consulta de rutas disponibles por parte del conductor.
+
+**URL** : `/api/v1/availableroutes`
+
+**Method** : `GET`
+
+## Success Response
+
+**Condition** : Si se pueden obtener las rutas.
+
+**Code** : `200`
+
+**Content example**
+
+```json
+[
+    {
+        "status": "PENDING",
+        "route": {},
+        "_id": {
+            "$oid": "5a18594bc3749f000be87772"
+        },
+        "passenger_id": 162,
+        "driver_id": null
+    }
+]
+```
+
+## Todas las rutas
+
+Consulta de rutas .
+
+**URL** : `/api/v1/routes`
+
+**Method** : `GET`
+
+## Success Response
+
+**Condition** : Si se pueden obtener las rutas.
+
+**Code** : `200`
+
+**Content example**
+
+```json
+[
+    {
+        "status": "ON MY WAY",
+        "route": {}",
+        "_id": {
+            "$oid": "5a146b2e173c03000b7bacfc"
+        },
+        "passenger_id": 162,
+        "driver_id": 164
+    },
+    {
+        "status": "PENDING",
+        "route": {},
+        "_id": {
+            "$oid": "5a18594bc3749f000be87772"
+        },
+        "passenger_id": 162,
+        "driver_id": null
+    }
+]
 ```
