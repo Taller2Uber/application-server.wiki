@@ -417,7 +417,7 @@ Consulta de rutas disponibles por parte del conductor.
 
 ## Todas las rutas
 
-Consulta de rutas .
+Consulta de rutas.
 
 **URL** : `/api/v1/routes`
 
@@ -452,4 +452,45 @@ Consulta de rutas .
         "driver_id": null
     }
 ]
+```
+## Solicitar ruta
+
+Solicitar viaje por parte del conductor.
+
+**URL** : `/api/v1/requestroute/<string:route_id>`
+
+**Method** : `POST`
+
+**Body**
+
+```json
+{
+	"driver_id" : 160
+}
+```
+
+**Espcificacion de campos** 
+
+Nombre | Tipo | Requerido
+---|:---:|---
+driver_id | `integer` | Si
+
+**Success Response**
+
+**Condition** : Si se pudo elegir y notificar al pasajero.
+
+**Code** : `200`
+
+**Content example**
+
+```json
+{
+        "status": "ON MY WAY",
+        "route": "la vida ",
+        "_id": {
+            "$oid": "5a146b2e173c03000b7bacfc"
+        },
+        "passenger_id": 162,
+        "driver_id": 164
+    }
 ```
