@@ -10,7 +10,7 @@ Crear una cuenta de usuario de tipo conductor
 
 **Body**
 
-```javascript
+```json
 {
     "fb_token": "string"
 }
@@ -42,9 +42,20 @@ firebase_token | `string` | No
 
 ```json
 {
-    "id": 123,
-    "name": "Build something project dot com",
-    "url": "http://testserver/api/accounts/123/"
+    'ss_id': created_driver.get('id'),
+                        '_ref': created_driver.get('_ref'),
+                        'fb_id': fb_id,
+                        'firebase_token': firebase_token,
+                        'firstname': created_driver.get('firstname'),
+                        'lastname': created_driver.get('lastname'),
+                        'email': created_driver.get('email'),
+                        'country': created_driver.get('country'),
+                        'gender': created_driver.get('gender'),
+                        'latitude': request.json.get('latitude'),
+                        'longitude': request.json.get('longitude'),
+                        'birthday': created_driver.get('birthdate'),
+                        'cars': [],
+                        'available': True}
 }
 ```
 
