@@ -29,7 +29,7 @@ latitude_destination | `string` | Si
 longitude_destination | `string` | Si
 
 
-## Success Response
+**Success Response**
 
 **Condition** : Si google puede encontrar alternativas de rutas.
 
@@ -366,7 +366,7 @@ route | `Object` | Si
 passenger_id | `integer` | Si
 
 
-## Success Response
+**Success Response**
 
 **Condition** : Si se puede confirmar la ruta.
 
@@ -393,7 +393,7 @@ Consulta de rutas disponibles por parte del conductor.
 
 **Method** : `GET`
 
-## Success Response
+**Success Response**
 
 **Condition** : Si se pueden obtener las rutas.
 
@@ -423,7 +423,7 @@ Consulta de rutas .
 
 **Method** : `GET`
 
-## Success Response
+**Success Response**
 
 **Condition** : Si se pueden obtener las rutas.
 
