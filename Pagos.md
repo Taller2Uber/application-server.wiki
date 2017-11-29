@@ -1,10 +1,10 @@
-# Viajes
+# Pagos
 
-## Consulta de alternativa de viajes para ir a destino
+## Registrar un pago en el sistema.
 
-Consulta de opciones de camino para llegar a destino por parte del pasajero.
+Situacion que se da al terminar un viaje, o al querer generar uno teniendo una deuda.
 
-**URL** : `/api/v1/routes`
+**URL** : `/api/v1/users/<string:user_id>/pay`
 
 **Method** : `POST`
 
