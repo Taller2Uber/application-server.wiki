@@ -212,7 +212,7 @@ longitude_destination | `string` | Si
 ```json
 { 
   "error": "Negative balance.",
-  "balance': -20
+  "balance": -20
 }
 ```
 
@@ -551,14 +551,14 @@ accepted | `boolean` | Si
 
 ```json
 {
-   'message': 'Ruta confirmada con exito, aguarde al chofer.'
+    "message": "Ruta confirmada con exito, aguarde al chofer."
 }
 ```
 o
 
 ```json
 {
-   'message': 'Ruta rechazada con exito, aguarde a que otro chofer elija esta ruta.'
+   "message": "Ruta rechazada con exito, aguarde a que otro chofer elija esta ruta."
 }
 ```
 
