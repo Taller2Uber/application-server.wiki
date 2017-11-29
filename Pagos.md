@@ -12,7 +12,7 @@ Situacion que se da al terminar un viaje, o al querer generar uno teniendo una d
 
 ```json
 {
-        "amount" : 10
+    "amount" : 10
 }
 ```
 
@@ -31,7 +31,9 @@ amount | `integer` | Si
 **Content example**
 
 ```json
-    {'message': 'Su pago se ha registrado con exito!'}
+{
+    "message": "Su pago se ha registrado con exito!"
+}
 ```
 **Condition** : Error registrando el pago.
 
@@ -40,7 +42,9 @@ amount | `integer` | Si
 **Content example**
 
 ```json
-    {'error': 'Su pago no se pudo registrar con exito.'}
+{
+    "error": "Su pago no se pudo registrar con exito."
+}
 ```
 **Condition** : Error registrando el pago.
 
@@ -51,7 +55,9 @@ amount | `integer` | Si
 **Content example**
 
 ```json
-    {'error': 'Bad Request, amount parameter needed.'}
+{
+    "error": "Bad Request, amount parameter needed."
+}
 ```
 
 **Condition** : Ningun usuario asignado al user_id proporcionado.
@@ -59,5 +65,7 @@ amount | `integer` | Si
 **Content example**
 
 ```json
-    {'error': 'Bad Request, user_id invalid.'}
+{
+    "error": "Bad Request, user_id invalid."
+}
 ```
