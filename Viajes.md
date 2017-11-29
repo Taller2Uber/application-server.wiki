@@ -632,7 +632,7 @@ Obtencion de ruta a traves de su Id.
 
 **Success Response**
 
-**Condition** : Si se pueden obtener el balance.
+**Condition** : Si se pueden obtener ruta.
 
 **Code** : `200`
 
