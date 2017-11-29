@@ -69,3 +69,43 @@ amount | `integer` | Si
     "error": "Bad Request, user_id invalid."
 }
 ```
+
+## Obtener deuda de usuario y formas de pago
+
+Obtencion de balance de usuario y forma de saldarlo.
+
+**URL** : `/api/v1/users/<string:user_id>/debt`
+
+**Method** : `GET`
+
+**Success Response**
+
+**Condition** : Si se pueden obtener el balance.
+
+**Code** : `200`
+
+**Content example**
+
+```json
+{
+    "paymethods": [
+        {
+            "paymethod": "card",
+            "parameters": {
+                "expiration_month": "number",
+                "ccvv": "number",
+                "type": "string",
+                "number": "string",
+                "expiration_year": "number"
+            }
+        },
+        {
+            "paymethod": "cash",
+            "parameters": {
+                "type": "string"
+            }
+        }
+    ],
+    "balance": -177.74647421918672
+}
+```
