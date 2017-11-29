@@ -12,6 +12,7 @@ Consulta de opciones de camino para llegar a destino por parte del pasajero.
 
 ```json
 {
+        "passenger_id": 211,
 	"latitude_origin" : "-34.603611",
 	"longitude_origin" : "-58.381668",
 	"latitude_destination" : "-34.608055",
@@ -23,6 +24,7 @@ Consulta de opciones de camino para llegar a destino por parte del pasajero.
 
 Nombre | Tipo | Requerido
 ---|:---:|---
+passenger_id | `integer` | Si
 latitude_origin | `string` | Si
 longitude_origin | `string` | Si
 latitude_destination | `string` | Si
@@ -201,6 +203,18 @@ longitude_destination | `string` | Si
     "estimated_price": 50
 }
 ```
+**Condition** : Si el usuario tiene deudas.
+
+**Code** : `402`
+
+**Content example**
+
+```json
+{ 
+  "error": "Negative balance.",
+  "balance': -20
+}
+```
 
 ## Confirmacion de alternativa de viaje para ir a destino
 
@@ -214,6 +228,7 @@ Eleccion de caminos para llegar a destino por parte del pasajero.
 
 ```json
 {
+        "passenger_id" : 155,
 	"route" :  {
             "overview_polyline": {
                 "points": "loerElticJ?y@Bo@J]s@aZ_@sPi@ePGcCpDMbCIzCGfEIb@F~@ElANF\\Zr@l@n@"
@@ -353,8 +368,7 @@ Eleccion de caminos para llegar a destino por parte del pasajero.
                     }
                 }
             ]
-        },
-	"passenger_id" : 155
+        }
 }
 ```
 
@@ -382,14 +396,16 @@ passenger_id | `integer` | Si
             "$oid": "5a18594bc3749f000be87772"
         },
         "passenger_id": 162,
-        "driver_id": null
+        "driver_id": null,
+        "initTimeStamp" : "",
+        "finishTimeStamp" : ""
     }
 ```
 ## Rutas disponibles
 
 Consulta de rutas disponibles por parte del conductor.
 
-**URL** : `/api/v1/availableroutes`
+**URL** : `/api/v1/routes/availables`
 
 **Method** : `GET`
 
@@ -410,7 +426,9 @@ Consulta de rutas disponibles por parte del conductor.
             "$oid": "5a18594bc3749f000be87772"
         },
         "passenger_id": 162,
-        "driver_id": null
+        "driver_id": null,
+        "initTimeStamp" : "",
+        "finishTimeStamp" : ""
     }
 ]
 ```
@@ -434,22 +452,26 @@ Consulta de rutas.
 ```json
 [
     {
-        "status": "ON MY WAY",
-        "route": {}",
-        "_id": {
-            "$oid": "5a146b2e173c03000b7bacfc"
-        },
-        "passenger_id": 162,
-        "driver_id": 164
-    },
-    {
         "status": "PENDING",
         "route": {},
         "_id": {
             "$oid": "5a18594bc3749f000be87772"
         },
         "passenger_id": 162,
-        "driver_id": null
+        "driver_id": null,
+        "initTimeStamp" : "",
+        "finishTimeStamp" : ""
+    },
+    {
+        "status": "WAITING_ACCEPTANCE",
+        "route": {},
+        "_id": {
+            "$oid": "5a18594bc3749f000be87772"
+        },
+        "passenger_id": 162,
+        "driver_id": null,
+        "initTimeStamp" : "",
+        "finishTimeStamp" : ""
     }
 ]
 ```
@@ -457,7 +479,7 @@ Consulta de rutas.
 
 Solicitar viaje por parte del conductor.
 
-**URL** : `/api/v1/requestroute/<string:route_id>`
+**URL** : `/api/v1/routes/request/<string:route_id>`
 
 **Method** : `POST`
 
@@ -485,12 +507,117 @@ driver_id | `integer` | Si
 
 ```json
 {
-        "status": "ON MY WAY",
-        "route": "la vida ",
+        "status": "WAITING_ACCEPTANCE",
+        "route": {},
         "_id": {
-            "$oid": "5a146b2e173c03000b7bacfc"
+            "$oid": "5a18594bc3749f000be87772"
         },
         "passenger_id": 162,
-        "driver_id": 164
+        "driver_id": null,
+        "initTimeStamp" : "",
+        "finishTimeStamp" : ""
     }
+```
+
+## Aceptar request de viaje de un conductor
+
+Aceptar viaje por parte del pasajero
+
+**URL** : `/api/v1/routes/answerRequest/<string:route_id>`
+
+**Method** : `POST`
+
+**Body**
+
+```json
+{
+	"accepted" : true
+}
+```
+
+**Espcificacion de campos** 
+
+Nombre | Tipo | Requerido
+---|:---:|---
+accepted | `boolean` | Si
+
+**Success Response**
+
+**Condition** : Si se pudo confirmar/rechazar y notificar al conductor.
+
+**Code** : `200`
+
+**Content example**
+
+```json
+{
+   'message': 'Ruta confirmada con exito, aguarde al chofer.'
+}
+```
+o
+
+```json
+{
+   'message': 'Ruta rechazada con exito, aguarde a que otro chofer elija esta ruta.'
+}
+```
+
+
+## Comenzar viaje
+
+Conductor inicia el viaje una vez que recoge al pasajero.
+
+**URL** : `/api/v1/routes/start/<string:route_id>`
+
+**Method** : `POST`
+
+**Success Response**
+
+**Condition** : Si se pudo comenzar (calculo de distancias entre usuarios) y notificar al pasajero.
+
+**Code** : `200`
+
+**Content example**
+
+```json
+{
+        "status": "IN_PROGRESS",
+        "route": {},
+        "_id": {
+            "$oid": "5a18594bc3749f000be87772"
+        },
+        "passenger_id": 162,
+        "driver_id": null,
+        "initTimeStamp" : "time stamp que no te interesa",
+        "finishTimeStamp" : ""
+}
+```
+
+## Finalizar Viaje
+
+Conductor indica que el viaje ha terminado.
+
+**URL** : `/api/v1/routes/finish/<string:route_id>`
+
+**Method** : `POST`
+**Success Response**
+
+**Condition** : Si se pudo elegir y notificar al pasajero.
+
+**Code** : `200`
+
+**Content example**
+
+```json
+{
+        "status": "FINISHED",
+        "route": {},
+        "_id": {
+            "$oid": "5a18594bc3749f000be87772"
+        },
+        "passenger_id": 162,
+        "driver_id": null,
+        "initTimeStamp" : "time stamp que no te interesa",
+        "finishTimeStamp" : "time stamp que no te interesa"
+}
 ```
