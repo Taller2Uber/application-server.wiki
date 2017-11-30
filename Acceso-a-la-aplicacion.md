@@ -26,21 +26,21 @@ Nombre | Tipo | Requerido
 ---|:---:|---
 fb_token | `string` | Si
 user_name | `string` | Si
-password | `string` | Si
+password | `string` | Si`
+firebase_token | `string` | Si
 first_name | `string` | No
 last_name | `string` | No
 country | `string` | No
 email | `string` | No
 birthday | `string` | No
-firebase_token | `string` | No
 
 
 
 ## Success Response
 
-**Condition** : If everything is OK and an Account didn't exist for this User.
+**Condition** : Datos correctos y ningun usuario con esos datos.
 
-**Code** : `201 CREATED`
+**Code** : `201`
 
 **Content example**
 
@@ -70,27 +70,15 @@ firebase_token | `string` | No
 
 ## Error Responses
 
-**Condition** : If Account already exists for User.
+**Condition** : Si ya existe el usuario.
 
-**Code** : `303 SEE OTHER`
-
-**Headers** : `Location: http://testserver/api/accounts/123/`
-
-**Content** : `{}`
-
-### Or
-
-**Condition** : If fields are missed.
-
-**Code** : `400 BAD REQUEST`
+**Code** : `400`
 
 **Content example**
 
 ```json
 {
-    "name": [
-        "This field is required."
-    ]
+    "error": "Driver already registered"
 }
 ```
 
