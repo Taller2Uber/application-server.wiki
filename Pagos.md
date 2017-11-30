@@ -12,7 +12,17 @@ Situacion que se da al terminar un viaje, o al querer generar uno teniendo una d
 
 ```json
 {
-    "amount" : 10
+    "amount": 10,
+    "paymethod": {
+            "paymethod": "card",
+            "parameters": {
+                "expiration_month": "number",
+                "ccvv": "number",
+                "type": "string",
+                "number": "string",
+                "expiration_year": "number"
+            }
+        }
 }
 ```
 
