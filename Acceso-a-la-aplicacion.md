@@ -140,7 +140,6 @@ birthday | `string` | No
 ```json
 [
     {
-        "available": true,
         "gender": "string",
         "_id": {
             "$oid": "string"
@@ -171,6 +170,101 @@ birthday | `string` | No
 ```json
 {
     "error": "Passenger already registered"
+}
+```
+
+**Condition** : Error inesperado en la comunicacion con el shared server.
+
+**Code** : `500`
+
+**Content example**
+
+```json
+{
+    "error": "Error communicating with Shared-Server"
+}
+```
+
+## Login
+
+Logueo de usuarios a la app.
+
+**URL** : `/api/v1/users/login`
+
+**Method** : `POST`
+
+**Body**
+
+```json
+{
+    "fb_token": "string"
+}
+```
+
+**Espcificacion de campos** 
+
+Nombre | Tipo | Requerido
+---|:---:|---
+fb_token | `string` | Si
+
+o
+
+```json
+{
+    "user_name": "string",
+    "password": "string"
+}
+```
+
+**Espcificacion de campos** 
+
+Nombre | Tipo | Requerido
+---|:---:|---
+user_name | `string` | Si
+password | `string` | Si
+
+## Success Response
+
+**Condition** : Datos correctos.
+
+**Code** : `200`
+
+**Content example**
+
+```json
+[
+    {
+        "gender": "string",
+        "_id": {
+            "$oid": "string"
+        },
+        "firstname": "string",
+        "lastname": "default",
+        "firebase_token": "string",
+        "fb_id": "string",
+        "longitude": "string",
+        "birthday": "1970-09-09T00:00:00.000Z",
+        "latitude": "string",
+        "_ref": "string",
+        "country": "string",
+        "email": "string",
+        "ss_id": 164,
+        "type" : "passenger"
+    }
+]
+```
+
+## Error Responses
+
+**Condition** : Si no se respeta ninguno de los dos bodies posibles.
+
+**Code** : `400`
+
+**Content example**
+
+```json
+{
+    "error": "Bad Request"
 }
 ```
 
