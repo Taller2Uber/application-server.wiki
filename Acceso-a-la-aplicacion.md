@@ -82,6 +82,18 @@ birthday | `string` | No
 }
 ```
 
+**Condition** : Error inesperado en la comunicacion con el shared server.
+
+**Code** : `500`
+
+**Content example**
+
+```json
+{
+    "error": "Error communicating with Shared-Server"
+}
+```
+
 # Pagos
 
 ## Registrar un pago en el sistema.
