@@ -34,7 +34,7 @@ Actualmente en heroku el servidor esta corriendo sobre docker. Para hacer un dep
     sudo heroku container:login
     sudo heroku container:push web --app llevame-taller2
 
-## Correr tests##
+## Correr tests
 
 Para correr las pruebas, una vez en el directorio raiz del proyecto, utilizar los siguientes comandos:
 
