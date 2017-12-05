@@ -119,3 +119,15 @@ Obtencion de balance de usuario y forma de saldarlo.
     "balance": -177.74647421918672
 }
 ```
+
+**Condition** : Usuario invalido.
+
+**Code** : `400`
+
+**Content example**
+
+```json
+{
+    "error": "Bad Request, user_id invalid."
+}
+```
