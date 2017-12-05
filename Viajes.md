@@ -215,6 +215,17 @@ longitude_destination | `string` | Si
   "balance": -20
 }
 ```
+**Condition** : Si no se respetan los parametros de la request.
+
+**Code** : `400`
+
+**Content example**
+
+```json
+{ 
+  "error": "Bad parameters, passenger, start and end needed."
+}
+```
 
 ## Confirmacion de alternativa de viaje para ir a destino
 
