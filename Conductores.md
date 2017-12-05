@@ -175,7 +175,7 @@ Nombre | Tipo | Requerido
 ---|:---:|---
 brand | `string` | Si
 model | `string` | Si
-year | `integer` | Si`
+year | `integer` | Si
 license_plate | `string` | Si
 ac | `boolean` | Si
 
