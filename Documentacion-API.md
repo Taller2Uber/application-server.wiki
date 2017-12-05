@@ -2,7 +2,8 @@ Application-Server
 ======================
 
   - [[Acceso a la aplicacion]]
-  - [[Modificacion de datos de usuario]]
+  - [[Conductores]]
+  - [[Pasajeros]]
   - [[Viajes]]
   - [[Pagos]]
 
